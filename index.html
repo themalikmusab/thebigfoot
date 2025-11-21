@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dungeon Eternal - Epic Roguelike RPG</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <div class="menu-content">
+                <h1 class="game-title">DUNGEON ETERNAL</h1>
+                <p class="tagline">Descend into the depths. Forge your legend.</p>
+                <div class="menu-buttons">
+                    <button class="btn btn-primary" onclick="game.startNewGame()">New Game</button>
+                    <button class="btn btn-secondary" onclick="game.continueGame()">Continue</button>
+                    <button class="btn btn-secondary" onclick="game.showCharacterSelect()">Select Character</button>
+                    <button class="btn btn-secondary" onclick="game.showShop()">Premium Shop</button>
+                    <button class="btn btn-secondary" onclick="game.showLeaderboard()">Leaderboard</button>
+                    <button class="btn btn-secondary" onclick="game.showSettings()">Settings</button>
+                </div>
+                <div class="currency-display">
+                    <span class="gold">🪙 <span id="gold-amount">0</span></span>
+                    <span class="gems">💎 <span id="gem-amount">0</span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Character Selection -->
+        <div id="character-select" class="screen">
+            <div class="menu-content">
+                <h2>Choose Your Hero</h2>
+                <div class="character-grid">
+                    <div class="character-card" onclick="game.selectCharacter('warrior')">
+                        <div class="char-icon">⚔️</div>
+                        <h3>Warrior</h3>
+                        <p>High HP, melee combat specialist</p>
+                        <div class="stats">
+                            <span>💪 STR: 8</span>
+                            <span>🛡️ DEF: 7</span>
+                            <span>⚡ SPD: 4</span>
+                        </div>
+                    </div>
+                    <div class="character-card" onclick="game.selectCharacter('rogue')">
+                        <div class="char-icon">🗡️</div>
+                        <h3>Rogue</h3>
+                        <p>Fast, high critical hit chance</p>
+                        <div class="stats">
+                            <span>💪 STR: 6</span>
+                            <span>🛡️ DEF: 4</span>
+                            <span>⚡ SPD: 9</span>
+                        </div>
+                    </div>
+                    <div class="character-card" onclick="game.selectCharacter('mage')">
+                        <div class="char-icon">🔮</div>
+                        <h3>Mage</h3>
+                        <p>Powerful magic attacks, low defense</p>
+                        <div class="stats">
+                            <span>💪 INT: 9</span>
+                            <span>🛡️ DEF: 3</span>
+                            <span>⚡ SPD: 5</span>
+                        </div>
+                    </div>
+                    <div class="character-card" onclick="game.selectCharacter('paladin')">
+                        <div class="char-icon">🛡️</div>
+                        <h3>Paladin</h3>
+                        <p>Balanced fighter with healing</p>
+                        <div class="stats">
+                            <span>💪 STR: 6</span>
+                            <span>🛡️ DEF: 8</span>
+                            <span>⚡ SPD: 5</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="game.showMainMenu()">Back</button>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <div id="game-screen" class="screen">
+            <canvas id="game-canvas"></canvas>
+
+            <!-- HUD -->
+            <div id="hud">
+                <div class="hud-top">
+                    <div class="player-stats">
+                        <div class="stat-bar">
+                            <span class="stat-label">HP</span>
+                            <div class="bar hp-bar">
+                                <div id="hp-fill" class="bar-fill"></div>
+                                <span id="hp-text" class="bar-text">100/100</span>
+                            </div>
+                        </div>
+                        <div class="stat-bar">
+                            <span class="stat-label">MP</span>
+                            <div class="bar mp-bar">
+                                <div id="mp-fill" class="bar-fill"></div>
+                                <span id="mp-text" class="bar-text">50/50</span>
+                            </div>
+                        </div>
+                        <div class="stat-bar">
+                            <span class="stat-label">XP</span>
+                            <div class="bar xp-bar">
+                                <div id="xp-fill" class="bar-fill"></div>
+                                <span id="xp-text" class="bar-text">0/100</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="player-info">
+                        <div id="player-level">Level: 1</div>
+                        <div id="floor-number">Floor: 1</div>
+                        <div id="game-gold">Gold: 0</div>
+                    </div>
+                </div>
+
+                <div class="hud-bottom">
+                    <div class="abilities">
+                        <div class="ability" id="ability-1" onclick="game.useAbility(1)">
+                            <span class="ability-key">1</span>
+                            <span class="ability-icon">⚔️</span>
+                            <span class="ability-cd" id="cd-1"></span>
+                        </div>
+                        <div class="ability" id="ability-2" onclick="game.useAbility(2)">
+                            <span class="ability-key">2</span>
+                            <span class="ability-icon">🔥</span>
+                            <span class="ability-cd" id="cd-2"></span>
+                        </div>
+                        <div class="ability" id="ability-3" onclick="game.useAbility(3)">
+                            <span class="ability-key">3</span>
+                            <span class="ability-icon">🌀</span>
+                            <span class="ability-cd" id="cd-3"></span>
+                        </div>
+                        <div class="ability" id="ability-4" onclick="game.useAbility(4)">
+                            <span class="ability-key">4</span>
+                            <span class="ability-icon">💫</span>
+                            <span class="ability-cd" id="cd-4"></span>
+                        </div>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="btn-icon" onclick="game.showInventory()" title="Inventory (I)">🎒</button>
+                        <button class="btn-icon" onclick="game.showCharacterSheet()" title="Character (C)">📊</button>
+                        <button class="btn-icon" onclick="game.pauseGame()" title="Pause (ESC)">⏸️</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mini Map -->
+            <div id="minimap">
+                <canvas id="minimap-canvas" width="150" height="150"></canvas>
+            </div>
+        </div>
+
+        <!-- Inventory Screen -->
+        <div id="inventory-screen" class="screen overlay">
+            <div class="panel">
+                <h2>Inventory</h2>
+                <div class="inventory-grid" id="inventory-grid"></div>
+                <div class="equipped-items">
+                    <h3>Equipped</h3>
+                    <div class="equipment-slots">
+                        <div class="equip-slot" data-slot="weapon">
+                            <span class="slot-label">Weapon</span>
+                            <div id="slot-weapon" class="slot-item"></div>
+                        </div>
+                        <div class="equip-slot" data-slot="armor">
+                            <span class="slot-label">Armor</span>
+                            <div id="slot-armor" class="slot-item"></div>
+                        </div>
+                        <div class="equip-slot" data-slot="accessory">
+                            <span class="slot-label">Accessory</span>
+                            <div id="slot-accessory" class="slot-item"></div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="game.closeInventory()">Close</button>
+            </div>
+        </div>
+
+        <!-- Shop Screen -->
+        <div id="shop-screen" class="screen overlay">
+            <div class="panel">
+                <h2>Premium Shop</h2>
+                <div class="shop-tabs">
+                    <button class="tab-btn active" onclick="game.showShopTab('gems')">Buy Gems</button>
+                    <button class="tab-btn" onclick="game.showShopTab('items')">Premium Items</button>
+                    <button class="tab-btn" onclick="game.showShopTab('cosmetics')">Cosmetics</button>
+                </div>
+                <div id="shop-content" class="shop-grid"></div>
+                <button class="btn btn-secondary" onclick="game.closeShop()">Close</button>
+            </div>
+        </div>
+
+        <!-- Leaderboard Screen -->
+        <div id="leaderboard-screen" class="screen overlay">
+            <div class="panel">
+                <h2>Leaderboard</h2>
+                <div class="leaderboard-tabs">
+                    <button class="tab-btn active" onclick="game.showLeaderboardTab('global')">Global</button>
+                    <button class="tab-btn" onclick="game.showLeaderboardTab('friends')">Friends</button>
+                    <button class="tab-btn" onclick="game.showLeaderboardTab('daily')">Daily</button>
+                </div>
+                <div id="leaderboard-list" class="leaderboard-list"></div>
+                <button class="btn btn-secondary" onclick="game.showMainMenu()">Close</button>
+            </div>
+        </div>
+
+        <!-- Level Up Screen -->
+        <div id="levelup-screen" class="screen overlay">
+            <div class="panel celebration">
+                <h2>🎉 LEVEL UP! 🎉</h2>
+                <div id="levelup-content">
+                    <p>Choose your stat upgrade:</p>
+                    <div class="stat-choices">
+                        <button class="stat-choice" onclick="game.upgradeStat('hp')">
+                            <span class="stat-icon">❤️</span>
+                            <span class="stat-name">Max HP +20</span>
+                        </button>
+                        <button class="stat-choice" onclick="game.upgradeStat('damage')">
+                            <span class="stat-icon">⚔️</span>
+                            <span class="stat-name">Damage +5</span>
+                        </button>
+                        <button class="stat-choice" onclick="game.upgradeStat('defense')">
+                            <span class="stat-icon">🛡️</span>
+                            <span class="stat-name">Defense +3</span>
+                        </button>
+                        <button class="stat-choice" onclick="game.upgradeStat('speed')">
+                            <span class="stat-icon">⚡</span>
+                            <span class="stat-name">Speed +10%</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen overlay">
+            <div class="panel">
+                <h2 id="gameover-title">Game Over</h2>
+                <div id="gameover-stats"></div>
+                <div class="menu-buttons">
+                    <button class="btn btn-primary" onclick="game.startNewGame()">Play Again</button>
+                    <button class="btn btn-secondary" onclick="game.showMainMenu()">Main Menu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio -->
+    <audio id="bgm" loop></audio>
+    <div id="sfx-container"></div>
+
+    <!-- Scripts -->
+    <script src="game.js"></script>
+</body>
+</html>
