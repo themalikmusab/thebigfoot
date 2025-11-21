@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Snake Game - AAA Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Main Menu -->
+        <div id="mainMenu" class="menu active">
+            <h1 class="game-title">
+                <span class="title-text">SNAKE</span>
+                <span class="title-subtitle">AAA Edition</span>
+            </h1>
+            <div class="menu-buttons">
+                <button class="menu-btn" id="classicMode">Classic Mode</button>
+                <button class="menu-btn" id="survivalMode">Survival Mode</button>
+                <button class="menu-btn" id="timeAttackMode">Time Attack</button>
+                <button class="menu-btn" id="settingsBtn">Settings</button>
+                <button class="menu-btn" id="leaderboardBtn">Leaderboard</button>
+            </div>
+        </div>
+
+        <!-- Settings Menu -->
+        <div id="settingsMenu" class="menu">
+            <h2>Settings</h2>
+            <div class="settings-content">
+                <div class="setting-item">
+                    <label>Difficulty:</label>
+                    <select id="difficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                        <option value="insane">Insane</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>Grid Size:</label>
+                    <select id="gridSize">
+                        <option value="20">20x20</option>
+                        <option value="30" selected>30x30</option>
+                        <option value="40">40x40</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>Particles:</label>
+                    <input type="checkbox" id="particlesToggle" checked>
+                </div>
+                <div class="setting-item">
+                    <label>Sound Effects:</label>
+                    <input type="checkbox" id="soundToggle" checked>
+                </div>
+            </div>
+            <button class="menu-btn" id="backFromSettings">Back</button>
+        </div>
+
+        <!-- Leaderboard Menu -->
+        <div id="leaderboardMenu" class="menu">
+            <h2>Leaderboard</h2>
+            <div class="leaderboard-tabs">
+                <button class="tab-btn active" data-mode="classic">Classic</button>
+                <button class="tab-btn" data-mode="survival">Survival</button>
+                <button class="tab-btn" data-mode="timeattack">Time Attack</button>
+            </div>
+            <div id="leaderboardContent" class="leaderboard-content">
+                <!-- Leaderboard entries will be populated here -->
+            </div>
+            <button class="menu-btn" id="backFromLeaderboard">Back</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="game-screen">
+            <div class="game-header">
+                <div class="stat-box">
+                    <span class="stat-label">Score:</span>
+                    <span id="score" class="stat-value">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">High Score:</span>
+                    <span id="highScore" class="stat-value">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Level:</span>
+                    <span id="level" class="stat-value">1</span>
+                </div>
+                <div class="stat-box" id="timeBox">
+                    <span class="stat-label">Time:</span>
+                    <span id="time" class="stat-value">0:00</span>
+                </div>
+            </div>
+
+            <canvas id="gameCanvas"></canvas>
+
+            <div class="game-info">
+                <div id="powerupInfo" class="powerup-display"></div>
+                <div class="controls-hint">
+                    <span>Arrow Keys or WASD to Move</span>
+                    <span>SPACE to Pause</span>
+                    <span>ESC for Menu</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pauseMenu" class="overlay-menu">
+            <div class="overlay-content">
+                <h2>Paused</h2>
+                <button class="menu-btn" id="resumeBtn">Resume</button>
+                <button class="menu-btn" id="restartBtn">Restart</button>
+                <button class="menu-btn" id="quitBtn">Main Menu</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="overlay-menu">
+            <div class="overlay-content">
+                <h2>Game Over</h2>
+                <div class="game-over-stats">
+                    <p>Final Score: <span id="finalScore">0</span></p>
+                    <p id="newHighScore" class="new-high-score">New High Score!</p>
+                </div>
+                <button class="menu-btn" id="playAgainBtn">Play Again</button>
+                <button class="menu-btn" id="mainMenuBtn">Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
